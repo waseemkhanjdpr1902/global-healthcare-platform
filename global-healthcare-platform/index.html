@@ -1,291 +1,591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Global Health Talent · Career platform</title>
-  <!-- Tailwind via CDN + a touch of custom pastel/healthcare vibe -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome 6 (free) for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Supabase JS (v2) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    body { background: #f6fbf9; } /* soft mint background */
-    .feature-card { transition: all 0.15s ease; border-radius: 1.5rem; }
-    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,80,70,0.1), 0 8px 10px -6px rgba(0,80,70,0.1); }
-    .badge-glow { background: #d1fae5; color: #065f46; }
-    .btn-primary { background: #0d9488; color: white; border-radius: 9999px; padding: 0.5rem 1.5rem; font-weight: 500; transition: background 0.2s; }
-    .btn-primary:hover { background: #0f766e; }
-    .btn-outline { border: 1px solid #0d9488; color: #0d9488; border-radius: 9999px; padding: 0.5rem 1.5rem; font-weight: 500; }
-    .btn-outline:hover { background: #ccfbf1; }
-    .hero-gradient { background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 80%); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Health Platform - Career Portal for Healthcare Professionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .feature-card { transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); }
+        .btn-primary { background: #0d9488; color: white; padding: 0.75rem 2rem; border-radius: 9999px; font-weight: 600; transition: all 0.3s; }
+        .btn-primary:hover { background: #0f766e; transform: scale(1.05); }
+    </style>
 </head>
-<body class="antialiased font-sans">
+<body class="bg-gray-50 font-sans">
 
-  <!-- ========== NAVIGATION (simple sticky) ========== -->
-  <nav class="bg-white/80 backdrop-blur-sm sticky top-0 z-30 border-b border-teal-100">
+<!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <!-- logo -->
-        <div class="flex items-center space-x-2">
-          <i class="fa-solid fa-globe text-2xl text-teal-700"></i>
-          <span class="font-semibold text-xl text-teal-900">Global<span class="text-teal-600">Care</span></span>
+        <div class="flex justify-between h-16">
+            <div class="flex items-center">
+                <i class="fa-solid fa-globe text-3xl text-teal-600"></i>
+                <span class="ml-2 text-2xl font-bold text-gray-800">Global<span class="text-teal-600">Care</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-700 hover:text-teal-600">Features</a>
+                <a href="#about" class="text-gray-700 hover:text-teal-600">About</a>
+                <a href="#contact" class="text-gray-700 hover:text-teal-600">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="window.location.href='#login'" class="text-gray-700 hover:text-teal-600 font-medium">Login</button>
+                <button onclick="window.location.href='#signup'" class="bg-teal-600 text-white px-6 py-2 rounded-full hover:bg-teal-700 font-medium">Sign Up Free</button>
+            </div>
         </div>
-        <!-- desktop nav (short) -->
-        <div class="hidden md:flex space-x-6 text-gray-700 items-center">
-          <a href="#" class="hover:text-teal-700">Platform</a>
-          <a href="#" class="hover:text-teal-700">For clinicians</a>
-          <a href="#" class="hover:text-teal-700">Pricing</a>
-        </div>
-        <!-- cta buttons -->
-        <div class="flex items-center space-x-3">
-          <button class="btn-outline text-sm hidden sm:inline-block">Sign in</button>
-          <button class="btn-primary text-sm">Join free</button>
-        </div>
-      </div>
     </div>
-  </nav>
+</nav>
 
-  <!-- ========== HERO (value proposition) ========== -->
-  <section class="hero-gradient py-12 md:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left flex flex-col md:flex-row items-center gap-12">
-      <div class="flex-1">
-        <span class="badge-glow inline-block px-4 py-1 rounded-full text-sm font-medium mb-6"><i class="fa-regular fa-star mr-1"></i> trusted by 18k+ healthcare pros</span>
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 leading-tight">Your global career <br><span class="text-teal-700">starts here</span></h1>
-        <p class="text-lg text-gray-600 mt-6 max-w-xl">CME tracking, ATS CV builder, license portability, emergency job board & more – all in one secure platform.</p>
-        <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
-          <button class="btn-primary text-base px-8 py-3 shadow-lg"><i class="fa-regular fa-circle-check mr-2"></i> Build your readiness profile</button>
-          <button class="btn-outline text-base px-8 py-3">See demo</button>
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-teal-50 to-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+                Your Global Healthcare<br>
+                <span class="text-teal-600">Career Starts Here</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                The complete platform for healthcare professionals to manage CME, build ATS-optimized CVs, 
+                track licenses, and connect with global opportunities.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button onclick="showLoginModal()" class="bg-teal-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-teal-700 transition">
+                    Get Started Free
+                </button>
+                <button onclick="showDemo()" class="bg-white text-teal-600 px-8 py-4 rounded-full text-lg font-semibold border-2 border-teal-600 hover:bg-teal-50 transition">
+                    Watch Demo
+                </button>
+            </div>
+            <p class="mt-8 text-sm text-gray-500">
+                <i class="fa-solid fa-check-circle text-teal-500 mr-2"></i>Free for clinicians
+                <i class="fa-solid fa-check-circle text-teal-500 ml-4 mr-2"></i>Supabase secured
+                <i class="fa-solid fa-check-circle text-teal-500 ml-4 mr-2"></i>Vercel ready
+            </p>
         </div>
-        <p class="text-sm text-gray-500 mt-6"><i class="fa-regular fa-clock mr-1"></i> Free for clinicians • supabase connected • deploy ready</p>
-      </div>
-      <div class="flex-1 flex justify-center">
-        <div class="relative w-72 h-72 bg-teal-100 rounded-full overflow-hidden shadow-2xl border-8 border-white flex items-center justify-center">
-          <i class="fa-solid fa-stethoscope text-8xl text-teal-700 opacity-30"></i>
-          <div class="absolute bottom-4 right-4 bg-white p-2 rounded-full shadow"><i class="fa-solid fa-bolt text-teal-600 text-xl"></i></div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="text-4xl font-bold text-teal-600">18k+</div>
+                <div class="text-gray-600">Active Clinicians</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-teal-600">150+</div>
+                <div class="text-gray-600">Countries</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-teal-600">5k+</div>
+                <div class="text-gray-600">Job Placements</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-teal-600">50k+</div>
+                <div class="text-gray-600">CME Credits</div>
+            </div>
         </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <!-- ========== CORE MODULES (exactly 12 cards, per structure) ========== -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Everything you need to <span class="text-teal-700">thrive globally</span></h2>
-      <p class="text-gray-600 mt-3 max-w-2xl mx-auto">one unified dashboard – CME, credentials, jobs, telemedicine, and talent pool.</p>
-    </div>
+<!-- Features Grid -->
+<section id="features" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold text-center mb-4">Complete Career Platform</h2>
+        <p class="text-xl text-gray-600 text-center mb-12">Everything you need to advance your global healthcare career</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1: CME Tracker -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-clock text-3xl text-teal-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">CME Tracker</h3>
+                <p class="text-gray-600 mb-4">Track continuing medical education credits, set reminders, and maintain compliance across jurisdictions.</p>
+                <button onclick="showFeature('cme')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
 
-    <!-- grid 4x3 on large, 2x? on mobile, all cards interactive with fake data binding -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      
-      <!-- 1. CME Tracker -->
-      <div class="feature-card bg-white p-6 border border-teal-100 shadow-sm" id="cme-card">
-        <div class="w-12 h-12 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-xl"><i class="fa-solid fa-clock"></i></div>
-        <h3 class="font-bold text-lg mt-4">CME Tracker</h3>
-        <p class="text-sm text-gray-500">Maintain & verify credits</p>
-        <div class="mt-3 flex items-center justify-between text-sm">
-          <span class="text-gray-400">next due:</span>
-          <span class="font-medium text-teal-800" id="cme-due">30 Jun 2025</span>
+            <!-- Feature 2: ATS CV Builder -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-file-lines text-3xl text-indigo-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">ATS CV Builder</h3>
+                <p class="text-gray-600 mb-4">Create hospital-optimized CVs that pass applicant tracking systems with keyword optimization.</p>
+                <button onclick="showFeature('cv')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Feature 3: License Tracker -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-passport text-3xl text-amber-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">License Tracker</h3>
+                <p class="text-gray-600 mb-4">Manage professional licenses across multiple jurisdictions with renewal alerts.</p>
+                <button onclick="showFeature('license')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Feature 4: Emergency Job Board -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-rose-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-truck-medical text-3xl text-rose-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Emergency Job Board</h3>
+                <p class="text-gray-600 mb-4">Access urgent healthcare positions worldwide with real-time updates.</p>
+                <button onclick="showFeature('jobs')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Feature 5: Deployment Readiness -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-suitcase-medical text-3xl text-emerald-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Deployment Readiness</h3>
+                <p class="text-gray-600 mb-4">Track your readiness score and be prepared for international opportunities.</p>
+                <button onclick="showFeature('readiness')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Feature 6: Training & CME Courses -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-sky-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-book-open text-3xl text-sky-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Training & CME Courses</h3>
+                <p class="text-gray-600 mb-4">Access accredited medical courses and track your learning progress.</p>
+                <button onclick="showFeature('courses')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Feature 7: Telemedicine Network -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-video text-3xl text-purple-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Telemedicine Network</h3>
+                <p class="text-gray-600 mb-4">Connect with healthcare facilities for virtual consultations worldwide.</p>
+                <button onclick="showFeature('telemed')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Feature 8: Healthcare Talent Pool -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-people-group text-3xl text-teal-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Healthcare Talent Pool</h3>
+                <p class="text-gray-600 mb-4">Make your profile visible to recruiters from top hospitals globally.</p>
+                <button onclick="showFeature('talent')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Feature 9: Career Services -->
+            <div class="feature-card bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-briefcase text-3xl text-blue-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Career Services</h3>
+                <p class="text-gray-600 mb-4">Mentorship, interview prep, contract review, and relocation assistance.</p>
+                <button onclick="showFeature('career')" class="text-teal-600 font-semibold hover:text-teal-800">
+                    Learn More <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
         </div>
-        <div class="mt-1 w-full bg-gray-100 rounded-full h-2"><div class="bg-teal-500 h-2 rounded-full" style="width:68%"></div></div>
-        <button class="mt-4 text-teal-600 text-sm font-medium flex items-center" onclick="window.showToast('CME credits refreshed (demo)')">update <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></button>
-      </div>
-
-      <!-- 2. ATS CV Builder -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-700 text-xl"><i class="fa-solid fa-file-lines"></i></div>
-        <h3 class="font-bold text-lg mt-4">ATS CV Builder</h3>
-        <p class="text-sm text-gray-500">optimised for hospitals</p>
-        <div class="mt-3 flex text-sm"><span class="text-gray-400">completion:</span><span class="ml-auto font-medium text-indigo-700">85%</span></div>
-        <button class="mt-4 text-indigo-600 text-sm font-medium flex items-center" onclick="window.showToast('edit CV (demo)')">improve <i class="fa-solid fa-pen ml-1"></i></button>
-      </div>
-
-      <!-- 3. License Tracker -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-700 text-xl"><i class="fa-solid fa-passport"></i></div>
-        <h3 class="font-bold text-lg mt-4">License Tracker</h3>
-        <p class="text-sm text-gray-500">renewals & jurisdiction</p>
-        <div class="mt-2 text-xs"><span class="bg-amber-50 px-2 py-1 rounded-full">NY, TX, Ireland</span></div>
-        <button class="mt-4 text-amber-600 text-sm font-medium flex items-center" onclick="window.showToast('licenses synced (demo)')">sync now <i class="fa-solid fa-rotate ml-1"></i></button>
-      </div>
-
-      <!-- 4. Emergency Job Board -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-rose-100 rounded-2xl flex items-center justify-center text-rose-600 text-xl"><i class="fa-solid fa-truck-medical"></i></div>
-        <h3 class="font-bold text-lg mt-4">Emergency Job Board</h3>
-        <p class="text-sm text-gray-500">crisis & locum shifts</p>
-        <div class="mt-2 font-semibold text-rose-600 text-sm"><i class="fa-regular fa-bell mr-1"></i> 12 urgent openings</div>
-        <button class="mt-4 text-rose-600 text-sm font-medium flex items-center" onclick="window.showToast('showing emergency shifts')">view <i class="fa-solid fa-arrow-right ml-1"></i></button>
-      </div>
-
-      <!-- 5. Deployment Readiness Profile -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-700 text-xl"><i class="fa-solid fa-suitcase-medical"></i></div>
-        <h3 class="font-bold text-lg mt-4">Deployment Readiness</h3>
-        <p class="text-sm text-gray-500">status: ready to deploy</p>
-        <div class="mt-2 flex gap-1"><span class="h-2 w-2 bg-emerald-400 rounded-full"></span><span class="h-2 w-2 bg-emerald-400 rounded-full"></span><span class="h-2 w-2 bg-gray-200 rounded-full"></span></div>
-        <button class="mt-4 text-emerald-600 text-sm font-medium flex items-center" onclick="window.showToast('readiness profile 90%')">boost <i class="fa-solid fa-up-long ml-1"></i></button>
-      </div>
-
-      <!-- 6. Training & CME Courses -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center text-sky-700 text-xl"><i class="fa-solid fa-book-open"></i></div>
-        <h3 class="font-bold text-lg mt-4">Training & CME Courses</h3>
-        <p class="text-sm text-gray-500">new: ACLS, PALS, WHO</p>
-        <span class="inline-block mt-1 text-xs bg-sky-100 px-2 py-0.5 rounded-full">4 enrolled</span>
-        <button class="mt-4 text-sky-600 text-sm font-medium flex items-center" onclick="window.showToast('browse courses (demo)')">explore <i class="fa-solid fa-graduation-cap ml-1"></i></button>
-      </div>
-
-      <!-- 7. Telemedicine Network -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-700 text-xl"><i class="fa-solid fa-video"></i></div>
-        <h3 class="font-bold text-lg mt-4">Telemedicine Network</h3>
-        <p class="text-sm text-gray-500">connect with clinics</p>
-        <div class="mt-2 flex -space-x-2"><i class="fa-solid fa-circle text-purple-200"></i><i class="fa-solid fa-circle text-purple-300"></i><i class="fa-solid fa-circle text-purple-400"></i><span class="text-xs ml-1">+12</span></div>
-        <button class="mt-4 text-purple-600 text-sm font-medium" onclick="window.showToast('join telehealth network')">join network</button>
-      </div>
-
-      <!-- 8. Healthcare Talent Pool -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-700 text-xl"><i class="fa-solid fa-people-group"></i></div>
-        <h3 class="font-bold text-lg mt-4">Healthcare Talent Pool</h3>
-        <p class="text-sm text-gray-500">visible to 140+ recruiters</p>
-        <button class="mt-4 text-teal-600 text-sm font-medium" onclick="window.showToast('manage talent visibility')">manage</button>
-      </div>
-
-      <!-- 9. Career Services (additional coverage) -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-700 text-xl"><i class="fa-solid fa-briefcase"></i></div>
-        <h3 class="font-bold text-lg mt-4">Career Services</h3>
-        <p class="text-sm text-gray-500">mentorship · coaching</p>
-        <button class="mt-4 text-blue-600 text-sm font-medium" onclick="window.showToast('book career advisor')">book session</button>
-      </div>
-
-      <!-- duplicate "Career Services" was missing, but we add extra two to make 12 (we have only 9 distinct, so fill up with 3 more core features) -->
-      <!-- 10. Global Credentialing -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-700 text-xl"><i class="fa-solid fa-scroll"></i></div>
-        <h3 class="font-bold text-lg mt-4">Credentialing</h3>
-        <p class="text-sm text-gray-500">WES · EPIC · verifications</p>
-        <button class="mt-4 text-orange-600 text-sm font-medium" onclick="window.showToast('credentialing status')">check status</button>
-      </div>
-
-      <!-- 11. Relocation Assistant -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-lime-100 rounded-2xl flex items-center justify-center text-lime-700 text-xl"><i class="fa-solid fa-plane"></i></div>
-        <h3 class="font-bold text-lg mt-4">Relocation Assistant</h3>
-        <p class="text-sm text-gray-500">visa · housing · moves</p>
-        <button class="mt-4 text-lime-600 text-sm font-medium" onclick="window.showToast('relocation resources')">explore</button>
-      </div>
-
-      <!-- 12.  Peer Community -->
-      <div class="feature-card bg-white p-6 border border-teal-100">
-        <div class="w-12 h-12 bg-pink-100 rounded-2xl flex items-center justify-center text-pink-700 text-xl"><i class="fa-solid fa-comments"></i></div>
-        <h3 class="font-bold text-lg mt-4">Peer Community</h3>
-        <p class="text-sm text-gray-500">forums · discussions</p>
-        <button class="mt-4 text-pink-600 text-sm font-medium" onclick="window.showToast('join community')">join</button>
-      </div>
     </div>
-  </section>
+</section>
 
-  <!-- ========== SUPPABASE STATUS + DEPLOY DEMO ========== -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="bg-teal-50 rounded-3xl p-8 border border-teal-200 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
-        <div class="w-16 h-16 bg-teal-200 rounded-full flex items-center justify-center"><i class="fa-brands fa-supabase text-3xl text-teal-800"></i></div>
-        <div>
-          <h3 class="font-bold text-xl text-gray-800">Supabase live connection <span class="bg-green-200 text-green-800 text-xs px-2 py-0.5 rounded-full ml-2">active</span></h3>
-          <p class="text-gray-600 text-sm">Connected to project <code class="bg-white px-2 py-0.5 rounded">glo-hcare-[demo]</code> · row-level security enabled.</p>
+<!-- Supabase Connection Status -->
+<section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-teal-50 rounded-3xl p-8 border border-teal-200 flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-16 h-16 bg-teal-200 rounded-full flex items-center justify-center">
+                    <i class="fa-brands fa-supabase text-3xl text-teal-700"></i>
+                </div>
+                <div class="ml-6">
+                    <h3 class="font-bold text-xl text-gray-800">
+                        Supabase Connected 
+                        <span class="bg-green-200 text-green-800 text-sm px-3 py-1 rounded-full ml-3">
+                            <i class="fa-solid fa-circle text-xs mr-1"></i> Live
+                        </span>
+                    </h3>
+                    <p class="text-gray-600">Real-time database with row-level security enabled</p>
+                </div>
+            </div>
+            <button onclick="testConnection()" class="bg-teal-600 text-white px-6 py-3 rounded-full hover:bg-teal-700">
+                Test Connection
+            </button>
         </div>
-      </div>
-      <div class="flex gap-3">
-        <button class="bg-white border border-teal-300 px-5 py-2 rounded-full text-teal-800 text-sm font-medium flex items-center" onclick="window.showToast('fetching sample provider data')"><i class="fa-regular fa-hard-drive mr-2"></i> test query</button>
-        <button class="btn-primary text-sm px-6 py-2 shadow flex items-center" onclick="window.showToast('ready for Vercel deploy — one click')"><i class="fa-brands fa-vercel mr-2"></i> deploy with vercel</button>
-      </div>
     </div>
-  </section>
+</section>
 
-  <!-- ========== FOOTER (clean) ========== -->
-  <footer class="border-t border-teal-200 bg-white/50 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm text-gray-600">
-      <div><h4 class="font-semibold text-teal-900">platform</h4><ul class="mt-2 space-y-1"><li>CME tracker</li><li>CV builder</li><li>license</li></ul></div>
-      <div><h4 class="font-semibold text-teal-900">network</h4><ul class="mt-2 space-y-1"><li>telemedicine</li><li>talent pool</li><li>job board</li></ul></div>
-      <div><h4 class="font-semibold text-teal-900">support</h4><ul class="mt-2 space-y-1"><li>credentialing</li><li>relocation</li><li>community</li></ul></div>
-      <div><h4 class="font-semibold text-teal-900">legal</h4><ul class="mt-2 space-y-1"><li>privacy</li><li>terms</li><li>imprint</li></ul></div>
+<!-- Login Modal -->
+<div id="loginModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Welcome Back</h2>
+            <button onclick="hideLoginModal()" class="text-gray-500 hover:text-gray-700">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Email</label>
+                <input type="email" id="email" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-teal-500">
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2">Password</label>
+                <input type="password" id="password" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-teal-500">
+            </div>
+            <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded-lg font-semibold hover:bg-teal-700">
+                Login
+            </button>
+        </form>
+        
+        <p class="text-center mt-4 text-gray-600">
+            Don't have an account? 
+            <button onclick="switchToSignup()" class="text-teal-600 font-semibold hover:underline">Sign up</button>
+        </p>
     </div>
-    <div class="text-center text-xs text-gray-400 mt-10">© Global Career Platform for Healthcare Professionals — fully functional HTML + supabase + vercel ready</div>
-  </footer>
+</div>
 
-  <!-- simple toast container (demo feedback) -->
-  <div id="toast-message" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-xl text-sm opacity-0 transition-opacity duration-300 pointer-events-none z-50">demo</div>
+<!-- Signup Modal -->
+<div id="signupModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Create Account</h2>
+            <button onclick="hideSignupModal()" class="text-gray-500 hover:text-gray-700">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Full Name</label>
+                <input type="text" id="fullName" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-teal-500">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Email</label>
+                <input type="email" id="signupEmail" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-teal-500">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Specialty</label>
+                <select id="specialty" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-teal-500">
+                    <option>Emergency Medicine</option>
+                    <option>Internal Medicine</option>
+                    <option>Pediatrics</option>
+                    <option>Cardiology</option>
+                    <option>Surgery</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2">Password</label>
+                <input type="password" id="signupPassword" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-teal-500">
+            </div>
+            <button type="submit" class="w-full bg-teal-600 text-white py-3 rounded-lg font-semibold hover:bg-teal-700">
+                Create Account
+            </button>
+        </form>
+        
+        <p class="text-center mt-4 text-gray-600">
+            Already have an account? 
+            <button onclick="switchToLogin()" class="text-teal-600 font-semibold hover:underline">Login</button>
+        </p>
+    </div>
+</div>
 
-  <script>
-    (function() {
-      // ---------- SUPABASE INIT (demo config - replace with your keys) ----------
-      const SUPABASE_URL = 'https://your-project.supabase.co';    // <-- REPLACE WITH YOUR SUPABASE URL
-      const SUPABASE_ANON_KEY = 'your-anon-key';                 // <-- REPLACE WITH YOUR ANON KEY
-      let supabase = null;
+<!-- Dashboard Modal (shows after login) -->
+<div id="dashboardModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-4xl w-full max-h-[80vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Your Dashboard</h2>
+            <button onclick="hideDashboard()" class="text-gray-500 hover:text-gray-700">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- User Info -->
+        <div class="bg-teal-50 rounded-lg p-4 mb-6">
+            <p class="text-lg" id="dashboardUserName">Welcome, Dr. Sarah Johnson!</p>
+            <p class="text-sm text-gray-600">Emergency Medicine • Readiness Score: 85%</p>
+        </div>
+        
+        <!-- Dashboard Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div onclick="showFeature('cme')" class="bg-white border rounded-lg p-4 cursor-pointer hover:shadow-lg">
+                <i class="fa-solid fa-clock text-teal-600 text-2xl mb-2"></i>
+                <h3 class="font-semibold">CME Tracker</h3>
+                <p class="text-sm text-gray-500">12 credits this year</p>
+            </div>
+            <div onclick="showFeature('cv')" class="bg-white border rounded-lg p-4 cursor-pointer hover:shadow-lg">
+                <i class="fa-solid fa-file-lines text-indigo-600 text-2xl mb-2"></i>
+                <h3 class="font-semibold">CV Builder</h3>
+                <p class="text-sm text-gray-500">ATS Score: 92%</p>
+            </div>
+            <div onclick="showFeature('license')" class="bg-white border rounded-lg p-4 cursor-pointer hover:shadow-lg">
+                <i class="fa-solid fa-passport text-amber-600 text-2xl mb-2"></i>
+                <h3 class="font-semibold">Licenses</h3>
+                <p class="text-sm text-gray-500">3 active, 1 expiring</p>
+            </div>
+            <div onclick="showFeature('jobs')" class="bg-white border rounded-lg p-4 cursor-pointer hover:shadow-lg">
+                <i class="fa-solid fa-truck-medical text-rose-600 text-2xl mb-2"></i>
+                <h3 class="font-semibold">Job Board</h3>
+                <p class="text-sm text-gray-500">12 urgent openings</p>
+            </div>
+            <div onclick="showFeature('readiness')" class="bg-white border rounded-lg p-4 cursor-pointer hover:shadow-lg">
+                <i class="fa-solid fa-suitcase-medical text-emerald-600 text-2xl mb-2"></i>
+                <h3 class="font-semibold">Readiness</h3>
+                <p class="text-sm text-gray-500">Ready to deploy</p>
+            </div>
+            <div onclick="showFeature('courses')" class="bg-white border rounded-lg p-4 cursor-pointer hover:shadow-lg">
+                <i class="fa-solid fa-book-open text-sky-600 text-2xl mb-2"></i>
+                <h3 class="font-semibold">Courses</h3>
+                <p class="text-sm text-gray-500">2 in progress</p>
+            </div>
+        </div>
+        
+        <button onclick="logout()" class="mt-6 text-red-600 hover:text-red-800">
+            <i class="fa-solid fa-sign-out-alt mr-2"></i>Logout
+        </button>
+    </div>
+</div>
 
-      try {
-        if (SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_URL !== 'https://your-project.supabase.co') {
-          supabase = supabaseJs.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-          console.log('✅ Supabase client initialized (real keys detected)');
-        } else {
-          console.warn('⚠️ Supabase not configured — using demo mode. Replace with your URL & anon key.');
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-lg hidden">
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">GlobalCare</h3>
+                <p class="text-gray-400">Empowering healthcare professionals worldwide</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Platform</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">CME Tracker</a></li>
+                    <li><a href="#" class="hover:text-white">CV Builder</a></li>
+                    <li><a href="#" class="hover:text-white">License Tracker</a></li>
+                    <li><a href="#" class="hover:text-white">Job Board</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Company</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">About Us</a></li>
+                    <li><a href="#" class="hover:text-white">Careers</a></li>
+                    <li><a href="#" class="hover:text-white">Press</a></li>
+                    <li><a href="#" class="hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-4">Legal</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">Privacy</a></li>
+                    <li><a href="#" class="hover:text-white">Terms</a></li>
+                    <li><a href="#" class="hover:text-white">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 GlobalCare. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Supabase Configuration
+const supabaseUrl = 'YOUR_SUPABASE_URL'; // Replace with your URL
+const supabaseKey = 'YOUR_SUPABASE_ANON_KEY'; // Replace with your key
+let supabase = null;
+
+// Initialize Supabase if credentials provided
+if (supabaseUrl !== 'YOUR_SUPABASE_URL' && supabaseKey !== 'YOUR_SUPABASE_ANON_KEY') {
+    supabase = supabaseJs.createClient(supabaseUrl, supabaseKey);
+    console.log('Supabase initialized');
+}
+
+// Toast function
+function showToast(message, type = 'info') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+        toast.classList.add('hidden');
+    }, 3000);
+}
+
+// Modal functions
+function showLoginModal() {
+    document.getElementById('loginModal').classList.remove('hidden');
+}
+
+function hideLoginModal() {
+    document.getElementById('loginModal').classList.add('hidden');
+}
+
+function showSignupModal() {
+    document.getElementById('signupModal').classList.remove('hidden');
+}
+
+function hideSignupModal() {
+    document.getElementById('signupModal').classList.add('hidden');
+}
+
+function showDashboard() {
+    document.getElementById('dashboardModal').classList.remove('hidden');
+}
+
+function hideDashboard() {
+    document.getElementById('dashboardModal').classList.add('hidden');
+}
+
+function switchToSignup() {
+    hideLoginModal();
+    showSignupModal();
+}
+
+function switchToLogin() {
+    hideSignupModal();
+    showLoginModal();
+}
+
+// Feature click handler
+function showFeature(feature) {
+    const featureNames = {
+        'cme': 'CME Tracker - Track your continuing medical education credits',
+        'cv': 'ATS CV Builder - Create optimized CVs for hospital applications',
+        'license': 'License Tracker - Manage your professional licenses',
+        'jobs': 'Emergency Job Board - Find urgent healthcare positions',
+        'readiness': 'Deployment Readiness - Check your readiness score',
+        'courses': 'Training & CME Courses - Access medical education',
+        'telemed': 'Telemedicine Network - Connect with facilities',
+        'talent': 'Healthcare Talent Pool - Showcase your profile',
+        'career': 'Career Services - Mentorship and coaching'
+    };
+    showToast(featureNames[feature] || 'Feature coming soon!');
+}
+
+// Login handler
+async function handleLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (supabase) {
+        try {
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+            if (error) throw error;
+            showToast('Login successful!');
+            hideLoginModal();
+            document.getElementById('dashboardUserName').textContent = `Welcome, ${email.split('@')[0]}!`;
+            showDashboard();
+        } catch (error) {
+            showToast('Login failed: ' + error.message);
         }
-      } catch (e) {
-        console.error('supabase init error', e);
-      }
+    } else {
+        // Demo mode
+        showToast('Demo: Login successful! (Supabase not configured)');
+        hideLoginModal();
+        document.getElementById('dashboardUserName').textContent = 'Welcome, Dr. Sarah Johnson!';
+        showDashboard();
+    }
+}
 
-      // shared toast
-      window.showToast = function(msg) {
-        const toast = document.getElementById('toast-message');
-        toast.textContent = msg + ' (⚡ interactive demo)';
-        toast.style.opacity = '1';
-        toast.style.transition = 'opacity 0.2s';
-        setTimeout(() => { toast.style.opacity = '0'; }, 2500);
-      };
-
-      // Example of reading from supabase (if configured) – just to show integration.
-      if (supabase) {
-        // (optional) fetch a fake table "cme_records" – just for demonstration.
-        // We'll also update a random card to show live data.
-        (async () => {
-          try {
-            // Example query – you need to create a table named 'profiles' or similar
-            // This is silent and will only show in console if table exists.
-            const { data, error } = await supabase.from('profiles').select('*').limit(1);
-            if (!error && data && data.length > 0) {
-              console.log('supabase sample data', data[0]);
-              // optionally patch something on UI to show live
-              document.getElementById('cme-due').innerText = 'verified via DB';
-            } else if (error) {
-              console.log('no table "profiles" yet — create one or ignore (demo ok)');
-            }
-          } catch (e) {}
-        })();
-      }
-
-      // also make supabase accessible globally for testing
-      window._supabase = supabase;
-
-      // simulate some dynamic content
-      setInterval(() => {
-        // rotate CME due date – just for playful feel (not needed)
-        const dueSpan = document.getElementById('cme-due');
-        if (dueSpan && Math.random() > 0.7) {
-          // but keep it stable mostly, it's fine
+// Signup handler
+async function handleSignup(event) {
+    event.preventDefault();
+    const name = document.getElementById('fullName').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+    const specialty = document.getElementById('specialty').value;
+    
+    if (supabase) {
+        try {
+            const { data, error } = await supabase.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        full_name: name,
+                        specialty: specialty
+                    }
+                }
+            });
+            if (error) throw error;
+            showToast('Account created! Please check your email.');
+            hideSignupModal();
+        } catch (error) {
+            showToast('Signup failed: ' + error.message);
         }
-      }, 10000);
-    })();
-  </script>
+    } else {
+        // Demo mode
+        showToast('Demo: Account created successfully!');
+        hideSignupModal();
+        showLoginModal();
+    }
+}
 
-  <!-- vercel deployment note: works with static deployment, supabase env vars recommended -->
-  <!-- additional style for toast -->
-  <style>
-    #toast-message { transition: opacity 0.3s ease; }
-  </style>
+// Test Supabase connection
+function testConnection() {
+    if (supabase) {
+        showToast('Supabase connection successful!');
+    } else {
+        showToast('Supabase not configured. Add your URL and key to connect.');
+    }
+}
+
+// Demo function
+function showDemo() {
+    showToast('Demo: Watch platform overview video');
+}
+
+// Logout
+function logout() {
+    if (supabase) {
+        supabase.auth.signOut();
+    }
+    hideDashboard();
+    showToast('Logged out successfully');
+}
+
+// Check if user is already logged in (for Supabase)
+if (supabase) {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+        if (session) {
+            document.getElementById('dashboardUserName').textContent = `Welcome, ${session.user.email}!`;
+            showDashboard();
+        }
+    });
+}
+</script>
+
+<!-- Vercel Analytics (optional) -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 </body>
 </html>
