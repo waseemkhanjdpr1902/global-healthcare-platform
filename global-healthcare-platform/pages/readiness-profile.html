@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Job Board - Global Health Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-globe text-2xl text-teal-700"></i>
+                    <span class="ml-2 font-semibold text-xl">GlobalCare</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/dashboard.html" class="text-gray-600 hover:text-teal-600">Dashboard</a>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header with Filters -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Emergency Job Board</h1>
+                <p class="text-gray-600">Urgent healthcare positions worldwide</p>
+            </div>
+            <div class="flex space-x-3 mt-4 md:mt-0">
+                <select id="specialtyFilter" class="rounded-md border-gray-300">
+                    <option value="">All Specialties</option>
+                    <option value="emergency">Emergency Medicine</option>
+                    <option value="critical">Critical Care</option>
+                    <option value="surgery">Surgery</option>
+                    <option value="pediatrics">Pediatrics</option>
+                </select>
+                <select id="locationFilter" class="rounded-md border-gray-300">
+                    <option value="">All Locations</option>
+                    <option value="usa">USA</option>
+                    <option value="uk">UK</option>
+                    <option value="canada">Canada</option>
+                    <option value="australia">Australia</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Urgent Banner -->
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-8">
+            <div class="flex items-center">
+                <i class="fa-solid fa-circle-exclamation text-red-500 mr-3"></i>
+                <p class="text-red-700"><span class="font-bold" id="urgentCount">12</span> urgent positions need filling within 48 hours</p>
+            </div>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="jobsContainer">
+            <!-- Dynamic job cards will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div id="jobModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div id="jobDetails"></div>
+            <div class="mt-4 flex justify-end space-x-3">
+                <button onclick="hideJobModal()" class="px-4 py-2 bg-gray-200 rounded-md">Close</button>
+                <button onclick="applyForJob()" class="px-4 py-2 bg-teal-600 text-white rounded-md">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase, checkAuth } from '/js/supabase-config.js'
+        import { jobsAPI } from '/js/api.js'
+
+        const session = await checkAuth()
+        if (!session) window.location.href = '/login.html'
+
+        let currentJobs = []
+
+        async function loadJobs() {
+            try {
+                currentJobs = await jobsAPI.getEmergencyJobs()
+                displayJobs(currentJobs)
+                updateUrgentCount()
+            } catch (error) {
+                console.error('Error loading jobs:', error)
+            }
+        }
+
+        function displayJobs(jobs) {
+            const container = document.getElementById('jobsContainer')
+            container.innerHTML = jobs.map(job => {
+                const urgencyColor = {
+                    'high': 'bg-red-100 text-red-800',
+                    'medium': 'bg-yellow-100 text-yellow-800',
+                    'low': 'bg-green-100 text-green-800'
+                }[job.urgency] || 'bg-gray-100 text-gray-800'
+
+                return `
+                    <div class="bg-white rounded-lg shadow hover:shadow-md transition p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-2 py-1 text-xs rounded-full ${urgencyColor}">
+                                ${job.urgency} urgency
+                            </span>
+                            <span class="text-sm text-gray-500">${job.pay_rate}</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">${job.title}</h3>
+                        <p class="text-gray-600 mb-4">${job.facility}</p>
+                        <div class="space-y-2 mb-4">
+                            <p class="text-sm"><i class="fa-solid fa-location-dot text-gray-400 mr-2"></i>${job.location}</p>
+                            <p class="text-sm"><i class="fa-solid fa-clock text-gray-400 mr-2"></i>${job.shift_type}</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Posted ${new Date(job.posted_at).toLocaleDateString()}</span>
+                            <button onclick="viewJob('${job.id}')" class="text-teal-600 hover:text-teal-800">View Details →</button>
+                        </div>
+                    </div>
+                `
+            }).join('')
+        }
+
+        function updateUrgentCount() {
+            const urgent = currentJobs.filter(job => job.urgency === 'high').length
+            document.getElementById('urgentCount').textContent = urgent
+        }
+
+        window.viewJob = (jobId) => {
+            const job = currentJobs.find(j => j.id === jobId)
+            const modal = document.getElementById('jobModal')
+            const details = document.getElementById('jobDetails')
+            
+            details.innerHTML = `
+                <h3 class="text-xl font-bold mb-4">${job.title}</h3>
+                <p class="text-gray-600 mb-4">${job.facility} - ${job.location}</p>
+                <div class="space-y-3">
+                    <p><strong>Shift Type:</strong> ${job.shift_type}</p>
+                    <p><strong>Pay Rate:</strong> ${job.pay_rate}</p>
+                    <p><strong>Description:</strong> ${job.description}</p>
+                    <p><strong>Posted:</strong> ${new Date(job.posted_at).toLocaleDateString()}</p>
+                    <p><strong>Expires:</strong> ${new Date(job.expires_at).toLocaleDateString()}</p>
+                </div>
+            `
+            
+            modal.classList.remove('hidden')
+        }
+
+        window.hideJobModal = () => {
+            document.getElementById('jobModal').classList.add('hidden')
+        }
+
+        window.applyForJob = async () => {
+            try {
+                await jobsAPI.applyForJob(jobId, session.user.id)
+                alert('Application submitted successfully!')
+                hideJobModal()
+            } catch (error) {
+                alert('Error applying: ' + error.message)
+            }
+        }
+
+        // Filter handlers
+        document.getElementById('specialtyFilter').addEventListener('change', filterJobs)
+        document.getElementById('locationFilter').addEventListener('change', filterJobs)
+
+        function filterJobs() {
+            const specialty = document.getElementById('specialtyFilter').value
+            const location = document.getElementById('locationFilter').value
+            
+            let filtered = [...currentJobs]
+            
+            if (specialty) {
+                filtered = filtered.filter(job => job.specialty === specialty)
+            }
+            
+            if (location) {
+                filtered = filtered.filter(job => job.location.includes(location))
+            }
+            
+            displayJobs(filtered)
+        }
+
+        // Initial load
+        loadJobs()
+    </script>
+</body>
+</html>

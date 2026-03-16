@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Services - Global Health Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-globe text-2xl text-teal-700"></i>
+                    <span class="ml-2 font-semibold text-xl">GlobalCare</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/dashboard.html" class="text-gray-600 hover:text-teal-600">Dashboard</a>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">Career Services</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive support for your global healthcare career journey</p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Mentorship Program -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                <div class="h-2 bg-purple-600"></div>
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-chalkboard-user text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mentorship Program</h3>
+                    <p class="text-gray-600 mb-4">Connect with experienced healthcare leaders for personalized career guidance.</p>
+                    <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>1-on-1 mentoring sessions</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Specialty-specific advice</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Career roadmap planning</li>
+                    </ul>
+                    <button onclick="bookMentorship()" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition">
+                        Find a Mentor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interview Preparation -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                <div class="h-2 bg-blue-600"></div>
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-people-arrows text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Interview Preparation</h3>
+                    <p class="text-gray-600 mb-4">Mock interviews and coaching for hospital positions worldwide.</p>
+                    <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Mock interviews with experts</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Feedback and improvement tips</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Cultural competency training</li>
+                    </ul>
+                    <button onclick="bookInterviewPrep()" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                        Schedule Practice
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contract Review -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                <div class="h-2 bg-green-600"></div>
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-file-signature text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Contract Review</h3>
+                    <p class="text-gray-600 mb-4">Expert legal review of employment contracts and agreements.</p>
+                    <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Legal expert consultation</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Negotiation support</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Compensation analysis</li>
+                    </ul>
+                    <button onclick="contractReview()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+                        Review Contract
+                    </button>
+                </div>
+            </div>
+
+            <!-- CV Writing Service -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                <div class="h-2 bg-teal-600"></div>
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-file-pen text-3xl text-teal-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Professional CV Writing</h3>
+                    <p class="text-gray-600 mb-4">ATS-optimized CVs crafted by healthcare recruitment experts.</p>
+                    <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Specialty-specific templates</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Keyword optimization</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Unlimited revisions</li>
+                    </ul>
+                    <button onclick="cvService()" class="w-full bg-teal-600 text-white py-3 rounded-lg hover:bg-teal-700 transition">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+
+            <!-- Relocation Assistance -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                <div class="h-2 bg-orange-600"></div>
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-truck-moving text-3xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Relocation Assistance</h3>
+                    <p class="text-gray-600 mb-4">Complete support for international moves and licensing.</p>
+                    <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Visa and work permit guidance</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Housing assistance</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>School search for families</li>
+                    </ul>
+                    <button onclick="relocationHelp()" class="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 transition">
+                        Plan Move
+                    </button>
+                </div>
+            </div>
+
+            <!-- Career Coaching -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+                <div class="h-2 bg-red-600"></div>
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-bullseye text-3xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Executive Career Coaching</h3>
+                    <p class="text-gray-600 mb-4">Strategic career planning for leadership positions.</p>
+                    <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Leadership assessment</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Executive presence coaching</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Network strategy</li>
+                    </ul>
+                    <button onclick="executiveCoaching()" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition">
+                        Book Session
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="bg-teal-50 rounded-2xl p-8 mb-12">
+            <h2 class="text-2xl font-bold text-center mb-8">Success Stories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Doctor" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Dr. James Wilson</p>
+                            <p class="text-sm text-gray-500">Cardiologist</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The mentorship program helped me transition from academic medicine to a leadership role in a major hospital in Dubai. Invaluable guidance!"</p>
+                </div>
+                <div class="bg-white rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Doctor" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Dr. Sarah Chen</p>
+                            <p class="text-sm text-gray-500">Emergency Medicine</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The interview prep service was amazing. I felt completely prepared for my panel interview at Singapore General Hospital. Got the job!"</p>
+                </div>
+                <div class="bg-white rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Doctor" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold">Dr. Michael Okonkwo</p>
+                            <p class="text-sm text-gray-500">Pediatrician</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Contract review saved me from a problematic clause in my offer. The legal team negotiated better terms and higher compensation."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="bg-white rounded-lg shadow p-8">
+            <h2 class="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="border-b pb-4">
+                    <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(1)">
+                        <span class="font-medium">How do I get matched with a mentor?</span>
+                        <i class="fa-solid fa-chevron-down" id="faq-icon-1"></i>
+                    </button>
+                    <div id="faq-1" class="hidden mt-2 text-gray-600">
+                        After signing up, you'll complete a profile with your specialty, career goals, and preferences. Our algorithm matches you with mentors who have relevant experience. You can also browse and request specific mentors.
+                    </div>
+                </div>
+                <div class="border-b pb-4">
+                    <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(2)">
+                        <span class="font-medium">What's included in contract review?</span>
+                        <i class="fa-solid fa-chevron-down" id="faq-icon-2"></i>
+                    </button>
+                    <div id="faq-2" class="hidden mt-2 text-gray-600">
+                        Our legal team reviews your entire contract, provides detailed feedback on terms, highlights potential red flags, and offers negotiation strategies. We also provide market-rate compensation analysis for your specialty and location.
+                    </div>
+                </div>
+                <div class="border-b pb-4">
+                    <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(3)">
+                        <span class="font-medium">How long does CV writing take?</span>
+                        <i class="fa-solid fa-chevron-down" id="faq-icon-3"></i>
+                    </button>
+                    <div id="faq-3" class="hidden mt-2 text-gray-600">
+                        Initial drafts are completed within 5-7 business days. Revisions are typically completed within 2-3 days. Rush service is available for an additional fee.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <h3 class="text-lg font-medium mb-4" id="modalTitle">Book Service</h3>
+            <form id="bookingForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Select Date</label>
+                    <input type="date" id="bookingDate" class="mt-1 block w-full rounded-md border-gray-300" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Select Time</label>
+                    <select id="bookingTime" class="mt-1 block w-full rounded-md border-gray-300" required>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700">Additional Notes</label>
+                    <textarea id="bookingNotes" rows="3" class="mt-1 block w-full rounded-md border-gray-300" placeholder="Any specific requirements..."></textarea>
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="hideBookingModal()" class="px-4 py-2 bg-gray-200 rounded-md">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-teal-600 text-white rounded-md">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentService = ''
+
+        window.bookMentorship = () => {
+            currentService = 'mentorship'
+            document.getElementById('modalTitle').textContent = 'Book Mentorship Session'
+            document.getElementById('bookingModal').classList.remove('hidden')
+        }
+
+        window.bookInterviewPrep = () => {
+            currentService = 'interview'
+            document.getElementById('modalTitle').textContent = 'Schedule Interview Prep'
+            document.getElementById('bookingModal').classList.remove('hidden')
+        }
+
+        window.contractReview = () => {
+            alert('Please upload your contract for review. You will be redirected.')
+            window.location.href = '/contract-upload.html'
+        }
+
+        window.cvService = () => {
+            alert('Starting CV writing service. You will be guided through the process.')
+            window.location.href = '/cv-service.html'
+        }
+
+        window.relocationHelp = () => {
+            alert('Relocation assistance consultation will be scheduled.')
+            document.getElementById('modalTitle').textContent = 'Relocation Consultation'
+            document.getElementById('bookingModal').classList.remove('hidden')
+        }
+
+        window.executiveCoaching = () => {
+            document.getElementById('modalTitle').textContent = 'Executive Coaching Session'
+            document.getElementById('bookingModal').classList.remove('hidden')
+        }
+
+        window.hideBookingModal = () => {
+            document.getElementById('bookingModal').classList.add('hidden')
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault()
+            alert('Booking confirmed! You will receive a confirmation email.')
+            hideBookingModal()
+        })
+
+        window.toggleFAQ = (id) => {
+            const faq = document.getElementById(`faq-${id}`)
+            const icon = document.getElementById(`faq-icon-${id}`)
+            
+            if (faq.classList.contains('hidden')) {
+                faq.classList.remove('hidden')
+                icon.classList.add('fa-chevron-up')
+                icon.classList.remove('fa-chevron-down')
+            } else {
+                faq.classList.add('hidden')
+                icon.classList.remove('fa-chevron-up')
+                icon.classList.add('fa-chevron-down')
+            }
+        }
+    </script>
+</body>
+</html>

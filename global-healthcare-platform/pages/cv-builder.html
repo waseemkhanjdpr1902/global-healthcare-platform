@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS CV Builder - Global Health Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-globe text-2xl text-teal-700"></i>
+                    <span class="ml-2 font-semibold text-xl">GlobalCare</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/dashboard.html" class="text-gray-600 hover:text-teal-600">Dashboard</a>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">ATS CV Builder</h1>
+                <p class="text-gray-600">Create hospital-optimized CVs that pass applicant tracking systems</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="exportPDF()" class="bg-white border border-teal-600 text-teal-600 px-4 py-2 rounded-lg hover:bg-teal-50">
+                    <i class="fa-solid fa-file-pdf mr-2"></i>Export PDF
+                </button>
+                <button onclick="saveCV()" class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700">
+                    <i class="fa-solid fa-save mr-2"></i>Save CV
+                </button>
+            </div>
+        </div>
+
+        <!-- ATS Score Card -->
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-semibold">ATS Compatibility Score</h3>
+                    <p class="text-sm text-gray-500">How well your CV matches hospital hiring systems</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-4xl font-bold text-teal-600" id="atsScore">85</span>
+                    <span class="text-gray-500">/100</span>
+                </div>
+            </div>
+            <div class="mt-4 w-full bg-gray-200 rounded-full h-4">
+                <div class="bg-teal-600 h-4 rounded-full" id="atsProgress" style="width: 85%"></div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-4 text-sm">
+                <div class="text-center">
+                    <span class="text-green-600 font-semibold" id="keywordsScore">92%</span>
+                    <p class="text-gray-500">Keywords</p>
+                </div>
+                <div class="text-center">
+                    <span class="text-yellow-600 font-semibold" id="formatScore">78%</span>
+                    <p class="text-gray-500">Format</p>
+                </div>
+                <div class="text-center">
+                    <span class="text-blue-600 font-semibold" id="experienceScore">85%</span>
+                    <p class="text-gray-500">Experience</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CV Builder Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Form -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Personal Information -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Personal Information</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="fullName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Professional Title</label>
+                            <input type="text" id="title" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Phone</label>
+                            <input type="tel" id="phone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700">Location</label>
+                            <input type="text" id="location" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Professional Summary</h3>
+                    <textarea id="summary" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500" placeholder="Write a compelling summary..."></textarea>
+                    <p class="text-xs text-gray-500 mt-2">Tip: Include keywords like "clinical", "patient care", "specialty"</p>
+                </div>
+
+                <!-- Experience -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Work Experience</h3>
+                        <button onclick="addExperience()" class="text-teal-600 hover:text-teal-800">
+                            <i class="fa-solid fa-plus mr-1"></i>Add Position
+                        </button>
+                    </div>
+                    <div id="experienceContainer">
+                        <!-- Dynamic experience entries will be added here -->
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Education</h3>
+                        <button onclick="addEducation()" class="text-teal-600 hover:text-teal-800">
+                            <i class="fa-solid fa-plus mr-1"></i>Add Education
+                        </button>
+                    </div>
+                    <div id="educationContainer">
+                        <!-- Dynamic education entries will be added here -->
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Certifications & Licenses</h3>
+                        <button onclick="addCertification()" class="text-teal-600 hover:text-teal-800">
+                            <i class="fa-solid fa-plus mr-1"></i>Add Certification
+                        </button>
+                    </div>
+                    <div id="certificationContainer">
+                        <!-- Dynamic certification entries will be added here -->
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Clinical Skills</h3>
+                    <div class="flex flex-wrap gap-2 mb-4" id="skillsContainer">
+                        <!-- Skills tags will appear here -->
+                    </div>
+                    <div class="flex">
+                        <input type="text" id="newSkill" placeholder="Add a skill (e.g., ACLS, Phlebotomy)" class="flex-1 rounded-l-md border-gray-300 focus:border-teal-500 focus:ring-teal-500">
+                        <button onclick="addSkill()" class="bg-teal-600 text-white px-4 py-2 rounded-r-md hover:bg-teal-700">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Preview & Tips -->
+            <div class="space-y-6">
+                <!-- CV Preview Card -->
+                <div class="bg-white rounded-lg shadow p-6 sticky top-24">
+                    <h3 class="text-lg font-semibold mb-4">Live Preview</h3>
+                    <div class="border rounded-lg p-4 bg-gray-50" id="cvPreview">
+                        <!-- Preview content updates dynamically -->
+                    </div>
+                    <button onclick="optimizeWithAI()" class="mt-4 w-full bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Optimize with AI
+                    </button>
+                </div>
+
+                <!-- ATS Tips -->
+                <div class="bg-blue-50 rounded-lg p-6">
+                    <h4 class="font-semibold text-blue-900 mb-3">ATS Optimization Tips</h4>
+                    <ul class="space-y-2 text-sm text-blue-800">
+                        <li><i class="fa-solid fa-check-circle mr-2"></i>Use standard section headings</li>
+                        <li><i class="fa-solid fa-check-circle mr-2"></i>Include specialty-specific keywords</li>
+                        <li><i class="fa-solid fa-check-circle mr-2"></i>Avoid tables and columns</li>
+                        <li><i class="fa-solid fa-check-circle mr-2"></i>Use .docx or PDF format</li>
+                        <li><i class="fa-solid fa-check-circle mr-2"></i>Quantify achievements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase, checkAuth } from '/js/supabase-config.js'
+        import { cvAPI } from '/js/api.js'
+
+        let currentCV = {
+            personal: {},
+            experience: [],
+            education: [],
+            certifications: [],
+            skills: []
+        }
+
+        // Check authentication
+        const session = await checkAuth()
+        if (!session) window.location.href = '/login.html'
+
+        // Load existing CV
+        async function loadCV() {
+            try {
+                const cv = await cvAPI.getCurrentCV()
+                if (cv) {
+                    currentCV = cv.content
+                    populateForm()
+                }
+            } catch (error) {
+                console.error('Error loading CV:', error)
+            }
+        }
+
+        function populateForm() {
+            // Populate personal info
+            document.getElementById('fullName').value = currentCV.personal?.fullName || ''
+            document.getElementById('title').value = currentCV.personal?.title || ''
+            document.getElementById('email').value = currentCV.personal?.email || ''
+            document.getElementById('phone').value = currentCV.personal?.phone || ''
+            document.getElementById('location').value = currentCV.personal?.location || ''
+            document.getElementById('summary').value = currentCV.personal?.summary || ''
+
+            // Populate skills
+            currentCV.skills?.forEach(skill => addSkillTag(skill))
+            
+            // Populate experience
+            currentCV.experience?.forEach(exp => addExperienceEntry(exp))
+            
+            // Populate education
+            currentCV.education?.forEach(edu => addEducationEntry(edu))
+            
+            // Populate certifications
+            currentCV.certifications?.forEach(cert => addCertificationEntry(cert))
+            
+            updatePreview()
+            calculateATSScore()
+        }
+
+        function addExperienceEntry(exp = {}) {
+            const container = document.getElementById('experienceContainer')
+            const id = Date.now()
+            const html = `
+                <div class="border rounded-lg p-4 mb-4" data-exp-id="${id}">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Position</label>
+                            <input type="text" class="exp-title mt-1 block w-full rounded-md border-gray-300" value="${exp.title || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Facility/Organization</label>
+                            <input type="text" class="exp-org mt-1 block w-full rounded-md border-gray-300" value="${exp.organization || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Start Date</label>
+                            <input type="month" class="exp-start mt-1 block w-full rounded-md border-gray-300" value="${exp.startDate || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">End Date</label>
+                            <input type="month" class="exp-end mt-1 block w-full rounded-md border-gray-300" value="${exp.endDate || ''}">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700">Description</label>
+                            <textarea class="exp-desc mt-1 block w-full rounded-md border-gray-300" rows="3">${exp.description || ''}</textarea>
+                        </div>
+                    </div>
+                    <button onclick="removeExperience(this)" class="mt-2 text-red-600 text-sm">Remove</button>
+                </div>
+            `
+            container.insertAdjacentHTML('beforeend', html)
+        }
+
+        function addEducationEntry(edu = {}) {
+            const container = document.getElementById('educationContainer')
+            const html = `
+                <div class="border rounded-lg p-4 mb-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Degree</label>
+                            <input type="text" class="edu-degree mt-1 block w-full rounded-md border-gray-300" value="${edu.degree || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Institution</label>
+                            <input type="text" class="edu-institution mt-1 block w-full rounded-md border-gray-300" value="${edu.institution || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Graduation Year</label>
+                            <input type="text" class="edu-year mt-1 block w-full rounded-md border-gray-300" value="${edu.year || ''}">
+                        </div>
+                    </div>
+                    <button onclick="removeEducation(this)" class="mt-2 text-red-600 text-sm">Remove</button>
+                </div>
+            `
+            container.insertAdjacentHTML('beforeend', html)
+        }
+
+        function addCertificationEntry(cert = {}) {
+            const container = document.getElementById('certificationContainer')
+            const html = `
+                <div class="border rounded-lg p-4 mb-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Certification Name</label>
+                            <input type="text" class="cert-name mt-1 block w-full rounded-md border-gray-300" value="${cert.name || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Issuing Organization</label>
+                            <input type="text" class="cert-org mt-1 block w-full rounded-md border-gray-300" value="${cert.organization || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Issue Date</label>
+                            <input type="month" class="cert-issue mt-1 block w-full rounded-md border-gray-300" value="${cert.issueDate || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Expiry Date</label>
+                            <input type="month" class="cert-expiry mt-1 block w-full rounded-md border-gray-300" value="${cert.expiryDate || ''}">
+                        </div>
+                    </div>
+                    <button onclick="removeCertification(this)" class="mt-2 text-red-600 text-sm">Remove</button>
+                </div>
+            `
+            container.insertAdjacentHTML('beforeend', html)
+        }
+
+        function addSkillTag(skill) {
+            const container = document.getElementById('skillsContainer')
+            const html = `
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-teal-100 text-teal-800">
+                    ${skill}
+                    <button onclick="removeSkill(this)" class="ml-2 text-teal-600 hover:text-teal-800">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </span>
+            `
+            container.insertAdjacentHTML('beforeend', html)
+        }
+
+        window.addExperience = () => addExperienceEntry()
+        window.addEducation = () => addEducationEntry()
+        window.addCertification = () => addCertificationEntry()
+
+        window.addSkill = () => {
+            const input = document.getElementById('newSkill')
+            if (input.value.trim()) {
+                addSkillTag(input.value.trim())
+                input.value = ''
+                updatePreview()
+                calculateATSScore()
+            }
+        }
+
+        window.removeSkill = (btn) => {
+            btn.closest('span').remove()
+            updatePreview()
+            calculateATSScore()
+        }
+
+        window.removeExperience = (btn) => {
+            btn.closest('div[data-exp-id]').remove()
+            updatePreview()
+        }
+
+        window.removeEducation = (btn) => {
+            btn.closest('.border.rounded-lg').remove()
+            updatePreview()
+        }
+
+        window.removeCertification = (btn) => {
+            btn.closest('.border.rounded-lg').remove()
+            updatePreview()
+        }
+
+        function updatePreview() {
+            // Simple preview update - in production, use a proper template
+            const preview = document.getElementById('cvPreview')
+            const name = document.getElementById('fullName').value || 'Your Name'
+            const title = document.getElementById('title').value || 'Professional Title'
+            
+            preview.innerHTML = `
+                <div class="text-center mb-4">
+                    <h4 class="font-bold text-lg">${name}</h4>
+                    <p class="text-sm text-gray-600">${title}</p>
+                </div>
+                <p class="text-xs text-gray-500">Preview updates as you type...</p>
+            `
+        }
+
+        function calculateATSScore() {
+            // Simple ATS score calculation
+            let score = 70 // Base score
+            
+            // Add points for keywords
+            const summary = document.getElementById('summary').value
+            const keywords = ['clinical', 'patient', 'care', 'hospital', 'medical', 'health']
+            keywords.forEach(keyword => {
+                if (summary.toLowerCase().includes(keyword)) score += 2
+            })
+            
+            // Cap at 100
+            score = Math.min(100, score)
+            
+            document.getElementById('atsScore').textContent = score
+            document.getElementById('atsProgress').style.width = score + '%'
+        }
+
+        window.saveCV = async () => {
+            // Collect all form data
+            const cvData = {
+                personal: {
+                    fullName: document.getElementById('fullName').value,
+                    title: document.getElementById('title').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    location: document.getElementById('location').value,
+                    summary: document.getElementById('summary').value
+                },
+                experience: [],
+                education: [],
+                certifications: [],
+                skills: []
+            }
+
+            // Collect skills
+            document.querySelectorAll('#skillsContainer span').forEach(span => {
+                cvData.skills.push(span.textContent.trim().replace('×', '').trim())
+            })
+
+            try {
+                await cvAPI.saveCV({
+                    title: 'Primary CV',
+                    content: cvData,
+                    is_primary: true,
+                    ats_score: parseInt(document.getElementById('atsScore').textContent)
+                })
+                alert('CV saved successfully!')
+            } catch (error) {
+                alert('Error saving CV: ' + error.message)
+            }
+        }
+
+        window.exportPDF = () => {
+            alert('PDF export will be available in premium version')
+        }
+
+        window.optimizeWithAI = () => {
+            alert('AI optimization will analyze your CV and suggest improvements')
+        }
+
+        // Add input listeners for real-time updates
+        document.querySelectorAll('input, textarea').forEach(input => {
+            input.addEventListener('input', () => {
+                updatePreview()
+                calculateATSScore()
+            })
+        })
+
+        // Initial load
+        loadCV()
+    </script>
+</body>
+</html>

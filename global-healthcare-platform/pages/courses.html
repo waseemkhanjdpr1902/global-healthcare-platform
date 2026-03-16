@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training & CME Courses - Global Health Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .course-card { transition: all 0.3s ease; }
+        .course-card:hover { transform: translateY(-4px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-globe text-2xl text-teal-700"></i>
+                    <span class="ml-2 font-semibold text-xl">GlobalCare</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/dashboard.html" class="text-gray-600 hover:text-teal-600">Dashboard</a>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header with Progress -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Training & CME Courses</h1>
+                <p class="text-gray-600">Advance your medical education and track CME credits</p>
+            </div>
+            <div class="mt-4 md:mt-0 bg-white rounded-lg shadow px-6 py-3">
+                <span class="text-sm text-gray-500">Total CME Credits</span>
+                <span class="ml-2 text-2xl font-bold text-teal-600" id="totalCME">124.5</span>
+            </div>
+        </div>
+
+        <!-- Course Categories Tabs -->
+        <div class="border-b border-gray-200 mb-8">
+            <nav class="flex -mb-px space-x-8">
+                <button onclick="switchTab('all')" class="tab-btn py-4 px-1 border-b-2 border-teal-500 text-teal-600 font-medium" id="tab-all">All Courses</button>
+                <button onclick="switchTab('in-progress')" class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" id="tab-in-progress">In Progress</button>
+                <button onclick="switchTab('completed')" class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" id="tab-completed">Completed</button>
+                <button onclick="switchTab('recommended')" class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700" id="tab-recommended">Recommended</button>
+            </nav>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="bg-white rounded-lg shadow p-4 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="col-span-2">
+                    <input type="text" id="searchCourse" placeholder="Search courses..." class="w-full rounded-md border-gray-300">
+                </div>
+                <select id="specialtyFilter" class="rounded-md border-gray-300">
+                    <option value="">All Specialties</option>
+                    <option value="emergency">Emergency Medicine</option>
+                    <option value="critical">Critical Care</option>
+                    <option value="cardiology">Cardiology</option>
+                    <option value="pediatrics">Pediatrics</option>
+                    <option value="surgery">Surgery</option>
+                </select>
+                <select id="creditFilter" class="rounded-md border-gray-300">
+                    <option value="">Any Credits</option>
+                    <option value="1-5">1-5 CME</option>
+                    <option value="6-10">6-10 CME</option>
+                    <option value="11+">11+ CME</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Course Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="coursesContainer">
+            <!-- Dynamic course cards will be inserted here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-8 flex justify-center">
+            <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+                <button class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">Previous</button>
+                <button class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-teal-50 text-sm font-medium text-teal-600">1</button>
+                <button class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">2</button>
+                <button class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">3</button>
+                <button class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">Next</button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Course Details Modal -->
+    <div id="courseModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl shadow-lg rounded-lg bg-white">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-xl font-bold" id="modalTitle">Course Details</h3>
+                <button onclick="hideCourseModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="space-y-4">
+                <!-- Dynamic content -->
+            </div>
+            <div class="mt-6 flex justify-end space-x-3">
+                <button onclick="hideCourseModal()" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300">Close</button>
+                <button onclick="enrollCourse()" class="px-4 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-700" id="enrollBtn">Enroll Now</button>
+                <button onclick="continueCourse()" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 hidden" id="continueBtn">Continue Learning</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase, checkAuth } from '/js/supabase-config.js'
+
+        const session = await checkAuth()
+        if (!session) window.location.href = '/login.html'
+
+        let courses = []
+        let userEnrollments = []
+        let currentTab = 'all'
+
+        // Sample course data (in production, fetch from Supabase)
+        const sampleCourses = [
+            {
+                id: 1,
+                title: 'Advanced Cardiac Life Support (ACLS)',
+                provider: 'American Heart Association',
+                specialty: 'emergency',
+                credits: 8,
+                duration: '2 days',
+                format: 'Hybrid',
+                level: 'Intermediate',
+                description: 'Comprehensive ACLS training for healthcare providers.',
+                image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                status: 'in-progress',
+                progress: 60
+            },
+            {
+                id: 2,
+                title: 'Critical Care Medicine Update',
+                provider: 'Society of Critical Care Medicine',
+                specialty: 'critical',
+                credits: 12,
+                duration: '3 days',
+                format: 'Online',
+                level: 'Advanced',
+                description: 'Latest advances in critical care management.',
+                image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                status: 'recommended',
+                progress: 0
+            },
+            {
+                id: 3,
+                title: 'Pediatric Emergency Medicine',
+                provider: 'American Academy of Pediatrics',
+                specialty: 'pediatrics',
+                credits: 10,
+                duration: '2 days',
+                format: 'In-person',
+                level: 'Intermediate',
+                description: 'Focused training on pediatric emergencies.',
+                image: 'https://images.unsplash.com/photo-1584515933487-779824d8a33a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                status: 'completed',
+                progress: 100
+            },
+            {
+                id: 4,
+                title: 'Surgical Critical Care',
+                provider: 'American College of Surgeons',
+                specialty: 'surgery',
+                credits: 15,
+                duration: '4 days',
+                format: 'Online',
+                level: 'Advanced',
+                description: 'Comprehensive surgical critical care course.',
+                image: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                status: 'in-progress',
+                progress: 30
+            },
+            {
+                id: 5,
+                title: 'Point of Care Ultrasound',
+                provider: 'AIUM',
+                specialty: 'emergency',
+                credits: 6,
+                duration: '1 day',
+                format: 'Online',
+                level: 'Beginner',
+                description: 'Introduction to POCUS for clinicians.',
+                image: 'https://images.unsplash.com/photo-1581595219315-a187dd40c322?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                status: 'recommended',
+                progress: 0
+            },
+            {
+                id: 6,
+                title: 'Advanced Airway Management',
+                provider: 'Difficult Airway Society',
+                specialty: 'emergency',
+                credits: 5,
+                duration: '1 day',
+                format: 'Hands-on',
+                level: 'Advanced',
+                description: 'Master advanced airway techniques.',
+                image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                status: 'completed',
+                progress: 100
+            }
+        ]
+
+        async function loadCourses() {
+            try {
+                // In production, fetch from Supabase
+                courses = sampleCourses
+                
+                // Fetch user enrollments
+                const { data: enrollments, error } = await supabase
+                    .from('course_enrollments')
+                    .select('*')
+                    .eq('user_id', session.user.id)
+
+                if (error) throw error
+                userEnrollments = enrollments || []
+
+                displayCourses()
+                calculateTotalCME()
+            } catch (error) {
+                console.error('Error loading courses:', error)
+            }
+        }
+
+        function displayCourses() {
+            const container = document.getElementById('coursesContainer')
+            let filteredCourses = courses
+
+            // Filter by tab
+            if (currentTab === 'in-progress') {
+                filteredCourses = courses.filter(c => c.status === 'in-progress')
+            } else if (currentTab === 'completed') {
+                filteredCourses = courses.filter(c => c.status === 'completed')
+            } else if (currentTab === 'recommended') {
+                filteredCourses = courses.filter(c => c.status === 'recommended')
+            }
+
+            // Apply search filter
+            const searchTerm = document.getElementById('searchCourse').value.toLowerCase()
+            if (searchTerm) {
+                filteredCourses = filteredCourses.filter(c => 
+                    c.title.toLowerCase().includes(searchTerm) || 
+                    c.provider.toLowerCase().includes(searchTerm)
+                )
+            }
+
+            // Apply specialty filter
+            const specialty = document.getElementById('specialtyFilter').value
+            if (specialty) {
+                filteredCourses = filteredCourses.filter(c => c.specialty === specialty)
+            }
+
+            container.innerHTML = filteredCourses.map(course => `
+                <div class="course-card bg-white rounded-lg shadow overflow-hidden">
+                    <img src="${course.image}" alt="${course.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-2 py-1 bg-teal-100 text-teal-800 text-xs rounded-full">${course.credits} CME</span>
+                            <span class="text-xs text-gray-500">${course.format}</span>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">${course.title}</h3>
+                        <p class="text-sm text-gray-600 mb-2">${course.provider}</p>
+                        <p class="text-xs text-gray-500 mb-3">${course.duration} • ${course.level}</p>
+                        
+                        ${course.status === 'in-progress' ? `
+                            <div class="mb-3">
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span>Progress</span>
+                                    <span>${course.progress}%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-teal-600 h-2 rounded-full" style="width: ${course.progress}%"></div>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <p class="text-sm text-gray-700 mb-4 line-clamp-2">${course.description}</p>
+                        
+                        <div class="flex justify-between items-center">
+                            <button onclick="viewCourse(${course.id})" class="text-teal-600 hover:text-teal-800 text-sm">View Details</button>
+                            ${course.status === 'in-progress' ? 
+                                `<button onclick="continueCourse(${course.id})" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700">Continue</button>` :
+                                course.status === 'completed' ?
+                                `<button onclick="viewCertificate(${course.id})" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700">Certificate</button>` :
+                                `<button onclick="enrollCourse(${course.id})" class="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-teal-700">Enroll</button>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `).join('')
+        }
+
+        function calculateTotalCME() {
+            const completedCourses = courses.filter(c => c.status === 'completed')
+            const total = completedCourses.reduce((sum, course) => sum + course.credits, 0)
+            document.getElementById('totalCME').textContent = total.toFixed(1)
+        }
+
+        window.switchTab = (tab) => {
+            currentTab = tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-teal-500', 'text-teal-600')
+                btn.classList.add('border-transparent', 'text-gray-500')
+            })
+            document.getElementById(`tab-${tab}`).classList.add('border-teal-500', 'text-teal-600')
+            displayCourses()
+        }
+
+        window.viewCourse = (courseId) => {
+            const course = courses.find(c => c.id === courseId)
+            const modal = document.getElementById('courseModal')
+            const content = document.getElementById('modalContent')
+            const enrollBtn = document.getElementById('enrollBtn')
+            const continueBtn = document.getElementById('continueBtn')
+
+            content.innerHTML = `
+                <img src="${course.image}" alt="${course.title}" class="w-full h-64 object-cover rounded-lg">
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <div class="bg-gray-50 p-3 rounded">
+                        <p class="text-xs text-gray-500">Provider</p>
+                        <p class="font-medium">${course.provider}</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded">
+                        <p class="text-xs text-gray-500">Credits</p>
+                        <p class="font-medium">${course.credits} CME</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded">
+                        <p class="text-xs text-gray-500">Duration</p>
+                        <p class="font-medium">${course.duration}</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded">
+                        <p class="text-xs text-gray-500">Format</p>
+                        <p class="font-medium">${course.format}</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <h4 class="font-semibold mb-2">Description</h4>
+                    <p class="text-gray-600">${course.description}</p>
+                </div>
+                <div class="mt-4">
+                    <h4 class="font-semibold mb-2">Learning Objectives</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        <li>Master advanced clinical techniques</li>
+                        <li>Update knowledge on latest guidelines</li>
+                        <li>Earn CME credits for license renewal</li>
+                    </ul>
+                </div>
+            `
+
+            if (course.status === 'in-progress') {
+                enrollBtn.classList.add('hidden')
+                continueBtn.classList.remove('hidden')
+            } else {
+                enrollBtn.classList.remove('hidden')
+                continueBtn.classList.add('hidden')
+            }
+
+            modal.classList.remove('hidden')
+        }
+
+        window.hideCourseModal = () => {
+            document.getElementById('courseModal').classList.add('hidden')
+        }
+
+        window.enrollCourse = async (courseId) => {
+            try {
+                const { error } = await supabase
+                    .from('course_enrollments')
+                    .insert([{
+                        user_id: session.user.id,
+                        course_id: courseId,
+                        status: 'in-progress',
+                        progress: 0
+                    }])
+
+                if (error) throw error
+
+                alert('Successfully enrolled in course!')
+                hideCourseModal()
+                loadCourses() // Reload to update status
+            } catch (error) {
+                alert('Error enrolling: ' + error.message)
+            }
+        }
+
+        window.continueCourse = (courseId) => {
+            hideCourseModal()
+            window.location.href = `/course-player.html?id=${courseId}`
+        }
+
+        window.viewCertificate = (courseId) => {
+            window.location.href = `/certificate.html?id=${courseId}`
+        }
+
+        // Event listeners for filters
+        document.getElementById('searchCourse').addEventListener('input', displayCourses)
+        document.getElementById('specialtyFilter').addEventListener('change', displayCourses)
+        document.getElementById('creditFilter').addEventListener('change', displayCourses)
+
+        // Initial load
+        loadCourses()
+    </script>
+</body>
+</html>

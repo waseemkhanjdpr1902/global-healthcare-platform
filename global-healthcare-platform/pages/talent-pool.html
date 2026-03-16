@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Talent Pool - Global Health Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-globe text-2xl text-teal-700"></i>
+                    <span class="ml-2 font-semibold text-xl">GlobalCare</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/dashboard.html" class="text-gray-600 hover:text-teal-600">Dashboard</a>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Healthcare Talent Pool</h1>
+                <p class="text-gray-600">Connect with recruiters and healthcare organizations worldwide</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="toggleProfileVisibility()" class="bg-white border border-teal-600 text-teal-600 px-4 py-2 rounded-lg hover:bg-teal-50">
+                    <i class="fa-solid fa-eye mr-2"></i><span id="visibilityText">Make Public</span>
+                </button>
+                <button onclick="editProfile()" class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700">
+                    <i class="fa-solid fa-pen mr-2"></i>Edit Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Visibility Banner -->
+        <div id="visibilityBanner" class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 hidden">
+            <div class="flex items-center">
+                <i class="fa-solid fa-info-circle text-blue-500 mr-3"></i>
+                <p class="text-blue-700">Your profile is visible to recruiters. <span id="profileViews" class="font-bold">124 views</span> in the last 30 days.</p>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Profile Summary -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Profile Card -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-start space-x-6">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Profile" class="w-24 h-24 rounded-full object-cover">
+                            <span class="absolute bottom-0 right-0 w-4 h-4 bg-green-400 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold" id="profileName">Dr. Sarah Johnson</h2>
+                            <p class="text-gray-600" id="profileTitle">Emergency Medicine Physician</p>
+                            <p class="text-sm text-gray-500 mt-2" id="profileLocation">New York, NY • Available for relocation</p>
+                            <div class="flex mt-4 space-x-2">
+                                <span class="px-3 py-1 bg-teal-100 text-teal-800 text-sm rounded-full">Board Certified</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Telemedicine</span>
+                                <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Leadership</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-teal-600" id="yearsExp">12</p>
+                            <p class="text-xs text-gray-500">Years Experience</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-teal-600" id="completedJobs">8</p>
+                            <p class="text-xs text-gray-500">Completed Contracts</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-teal-600" id="recruiterViews">45</p>
+                            <p class="text-xs text-gray-500">Recruiter Views</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Summary -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Professional Summary</h3>
+                    <p class="text-gray-700" id="professionalSummary">
+                        Board-certified Emergency Medicine physician with 12+ years of experience in level 1 trauma centers. 
+                        Skilled in critical care, ultrasound-guided procedures, and team leadership. Passionate about medical 
+                        education and quality improvement initiatives. Seeking international opportunities in emergency medicine 
+                        and disaster response.
+                    </p>
+                </div>
+
+                <!-- Experience Timeline -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Work Experience</h3>
+                    <div class="space-y-6" id="experienceTimeline">
+                        <div class="flex">
+                            <div class="w-24 flex-shrink-0">
+                                <p class="text-sm text-gray-500">2020 - Present</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Attending Physician, Emergency Department</h4>
+                                <p class="text-gray-600">Massachusetts General Hospital, Boston, MA</p>
+                                <ul class="mt-2 text-sm text-gray-600 list-disc list-inside">
+                                    <li>Lead trauma team for level 1 trauma center</li>
+                                    <li>Supervise residents and medical students</li>
+                                    <li>Quality improvement committee member</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="w-24 flex-shrink-0">
+                                <p class="text-sm text-gray-500">2015 - 2020</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Emergency Medicine Physician</h4>
+                                <p class="text-gray-600">NYU Langone Health, New York, NY</p>
+                                <ul class="mt-2 text-sm text-gray-600 list-disc list-inside">
+                                    <li>Provided emergency care in high-volume urban ED</li>
+                                    <li>Developed ultrasound curriculum for residents</li>
+                                    <li>Recipient of Clinical Excellence Award 2018</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Opportunities & Insights -->
+            <div class="space-y-6">
+                <!-- Match Score -->
+                <div class="bg-gradient-to-r from-teal-500 to-teal-600 rounded-lg shadow p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-2">Profile Match Score</h3>
+                    <div class="text-4xl font-bold mb-2">94%</div>
+                    <p class="text-sm opacity-90">Top 5% of candidates in your specialty</p>
+                </div>
+
+                <!-- Matching Opportunities -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Matching Opportunities</h3>
+                    <div class="space-y-4" id="matchingOpportunities">
+                        <div class="border-b pb-4">
+                            <h4 class="font-medium">Emergency Medicine Director</h4>
+                            <p class="text-sm text-gray-600">King Faisal Hospital • Saudi Arabia</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs text-teal-600">95% match</span>
+                                <button class="text-teal-600 text-sm hover:underline">View</button>
+                            </div>
+                        </div>
+                        <div class="border-b pb-4">
+                            <h4 class="font-medium">Trauma Team Lead</h4>
+                            <p class="text-sm text-gray-600">Singapore General Hospital • Singapore</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs text-teal-600">92% match</span>
+                                <button class="text-teal-600 text-sm hover:underline">View</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Emergency Medicine Consultant</h4>
+                            <p class="text-sm text-gray-600">Cleveland Clinic Abu Dhabi • UAE</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs text-teal-600">88% match</span>
+                                <button class="text-teal-600 text-sm hover:underline">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills & Endorsements -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Skills & Endorsements</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Trauma Management</span>
+                                <span class="text-teal-600">32 endorsements</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-600 h-2 rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Critical Care</span>
+                                <span class="text-teal-600">28 endorsements</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-600 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Ultrasound</span>
+                                <span class="text-teal-600">24 endorsements</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-600 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Medical Education</span>
+                                <span class="text-teal-600">18 endorsements</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Profile Visitors -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-semibold mb-4">Recent Profile Views</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full"></div>
+                                <div>
+                                    <p class="text-sm font-medium">Cleveland Clinic</p>
+                                    <p class="text-xs text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Recruiter</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full"></div>
+                                <div>
+                                    <p class="text-sm font-medium">Johns Hopkins</p>
+                                    <p class="text-xs text-gray-500">Yesterday</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Recruiter</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase, checkAuth } from '/js/supabase-config.js'
+
+        const session = await checkAuth()
+        if (!session) window.location.href = '/login.html'
+
+        let profileVisible = false
+
+        async function loadTalentProfile() {
+            try {
+                const { data, error } = await supabase
+                    .from('talent_profiles')
+                    .select('*')
+                    .eq('user_id', session.user.id)
+                    .single()
+
+                if (data) {
+                    updateProfileUI(data)
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error)
+            }
+        }
+
+        function updateProfileUI(profile) {
+            document.getElementById('profileName').textContent = profile.full_name || 'Dr. Sarah Johnson'
+            document.getElementById('profileTitle').textContent = profile.title || 'Emergency Medicine Physician'
+            document.getElementById('profileLocation').textContent = profile.location || 'New York, NY'
+            document.getElementById('yearsExp').textContent = profile.years_experience || '12'
+            document.getElementById('professionalSummary').textContent = profile.summary || document.getElementById('professionalSummary').textContent
+            
+            profileVisible = profile.is_public || false
+            updateVisibilityUI()
+        }
+
+        function updateVisibilityUI() {
+            const banner = document.getElementById('visibilityBanner')
+            const visibilityText = document.getElementById('visibilityText')
+            
+            if (profileVisible) {
+                banner.classList.remove('hidden')
+                visibilityText.textContent = 'Make Private'
+            } else {
+                banner.classList.add('hidden')
+                visibilityText.textContent = 'Make Public'
+            }
+        }
+
+        window.toggleProfileVisibility = async () => {
+            profileVisible = !profileVisible
+            
+            try {
+                const { error } = await supabase
+                    .from('talent_profiles')
+                    .upsert({
+                        user_id: session.user.id,
+                        is_public: profileVisible
+                    })
+
+                if (error) throw error
+                updateVisibilityUI()
+                
+                alert(`Profile is now ${profileVisible ? 'public' : 'private'}`)
+            } catch (error) {
+                alert('Error updating visibility: ' + error.message)
+                profileVisible = !profileVisible // Revert
+            }
+        }
+
+        window.editProfile = () => {
+            window.location.href = '/edit-talent-profile.html'
+        }
+
+        // Load profile data
+        loadTalentProfile()
+    </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Global Health Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script type="module" src="/js/dashboard-init.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-globe text-2xl text-teal-700"></i>
+                    <span class="ml-2 font-semibold text-xl">GlobalCare</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700"></span>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900" id="welcomeMessage">Welcome back!</h1>
+            <p class="text-gray-600" id="readinessScore">Readiness Score: Loading...</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="bg-teal-100 rounded-full p-3">
+                        <i class="fa-solid fa-clock text-teal-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-500">CME Credits</p>
+                        <p class="text-2xl font-bold" id="cmeCount">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="bg-indigo-100 rounded-full p-3">
+                        <i class="fa-solid fa-passport text-indigo-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-500">Active Licenses</p>
+                        <p class="text-2xl font-bold" id="licenseCount">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="bg-amber-100 rounded-full p-3">
+                        <i class="fa-solid fa-briefcase text-amber-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-500">Job Applications</p>
+                        <p class="text-2xl font-bold" id="applicationCount">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="bg-purple-100 rounded-full p-3">
+                        <i class="fa-solid fa-file text-purple-600"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-500">CV Views</p>
+                        <p class="text-2xl font-bold" id="cvViews">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Modules Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Each card links to its respective page -->
+            <a href="/pages/cme-tracker.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+                <i class="fa-solid fa-clock text-2xl text-teal-600 mb-4"></i>
+                <h3 class="font-semibold">CME Tracker</h3>
+                <p class="text-sm text-gray-500 mt-2">Manage your continuing education</p>
+                <span class="text-xs text-teal-600 mt-4 block" id="cmeStatus">2 expiring soon</span>
+            </a>
+            <!-- Repeat for other modules... -->
+        </div>
+    </div>
+
+    <script type="module">
+        import { checkAuth } from '/js/auth.js'
+        import { cmeAPI, licenseAPI } from '/js/api.js'
+
+        // Check if user is authenticated
+        const session = await checkAuth()
+        if (!session) {
+            window.location.href = '/login.html'
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                // Load CME data
+                const cmeRecords = await cmeAPI.getAll()
+                document.getElementById('cmeCount').textContent = cmeRecords.length
+                
+                // Load licenses
+                const licenses = await licenseAPI.getAll()
+                document.getElementById('licenseCount').textContent = licenses.length
+                
+                // Update welcome message
+                const user = session.user
+                document.getElementById('welcomeMessage').textContent = `Welcome back, ${user.user_metadata.full_name || 'Healthcare Professional'}!`
+                
+                // Calculate readiness score
+                const readinessScore = calculateReadinessScore(cmeRecords, licenses)
+                document.getElementById('readinessScore').textContent = `Readiness Score: ${readinessScore}%`
+            } catch (error) {
+                console.error('Error loading dashboard:', error)
+            }
+        }
+
+        function calculateReadinessScore(cmeRecords, licenses) {
+            // Simple algorithm - can be more sophisticated
+            const hasValidCME = cmeRecords.some(c => new Date(c.expiry_date) > new Date())
+            const hasValidLicense = licenses.some(l => new Date(l.expiry_date) > new Date())
+            
+            let score = 0
+            if (hasValidCME) score += 50
+            if (hasValidLicense) score += 50
+            return score
+<!-- Update the Feature Modules Grid in dashboard.html -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <!-- CME Tracker -->
+    <a href="/pages/cme-tracker.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-clock text-2xl text-teal-600 mb-4"></i>
+        <h3 class="font-semibold">CME Tracker</h3>
+        <p class="text-sm text-gray-500 mt-2">Track continuing education credits</p>
+    </a>
+    
+    <!-- CV Builder -->
+    <a href="/pages/cv-builder.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-file-lines text-2xl text-indigo-600 mb-4"></i>
+        <h3 class="font-semibold">ATS CV Builder</h3>
+        <p class="text-sm text-gray-500 mt-2">Create optimized CVs</p>
+    </a>
+    
+    <!-- License Tracker -->
+    <a href="/pages/license-tracker.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-passport text-2xl text-amber-600 mb-4"></i>
+        <h3 class="font-semibold">License Tracker</h3>
+        <p class="text-sm text-gray-500 mt-2">Manage professional licenses</p>
+    </a>
+    
+    <!-- Emergency Job Board -->
+    <a href="/pages/job-board.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-truck-medical text-2xl text-rose-600 mb-4"></i>
+        <h3 class="font-semibold">Emergency Job Board</h3>
+        <p class="text-sm text-gray-500 mt-2">Urgent healthcare positions</p>
+    </a>
+    
+    <!-- Readiness Profile -->
+    <a href="/pages/readiness-profile.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-suitcase-medical text-2xl text-emerald-600 mb-4"></i>
+        <h3 class="font-semibold">Deployment Readiness</h3>
+        <p class="text-sm text-gray-500 mt-2">Prepare for opportunities</p>
+    </a>
+    
+    <!-- Training & CME Courses -->
+    <a href="/pages/courses.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-book-open text-2xl text-sky-600 mb-4"></i>
+        <h3 class="font-semibold">CME Courses</h3>
+        <p class="text-sm text-gray-500 mt-2">Access medical training</p>
+    </a>
+    
+    <!-- Telemedicine Network -->
+    <a href="/pages/telemedicine.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-video text-2xl text-purple-600 mb-4"></i>
+        <h3 class="font-semibold">Telemedicine Network</h3>
+        <p class="text-sm text-gray-500 mt-2">Connect with facilities</p>
+    </a>
+    
+    <!-- Talent Pool -->
+    <a href="/pages/talent-pool.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-people-group text-2xl text-teal-600 mb-4"></i>
+        <h3 class="font-semibold">Talent Pool</h3>
+        <p class="text-sm text-gray-500 mt-2">Showcase your profile</p>
+    </a>
+    
+    <!-- Career Services -->
+    <a href="/pages/career-services.html" class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-6">
+        <i class="fa-solid fa-briefcase text-2xl text-blue-600 mb-4"></i>
+        <h3 class="font-semibold">Career Services</h3>
+        <p class="text-sm text-gray-500 mt-2">Mentorship & coaching</p>
+    </a>
+</div>
+        }
+loadDashboard()
+    </script>
+</body>
+</html>
